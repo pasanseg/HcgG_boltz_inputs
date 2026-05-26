@@ -1,0 +1,48 @@
+sequences:
+  - protein:
+      id: A
+      sequence: MKELIKNSLNDLDSAMELRELVINKINNQKLTESDIIEIVDTVDDLSFEDTQKLGSIFRRFPLGCDLLEIGVGPCSSSLTLPQFIENCVFTDHMGFPIHLCGYALADIAEKEGLTPIEVMNEVYNNVEVPLDLDHFGRFGPMRFPKEISHCMGDCYYNGPPYKGCPRDRIHKRLITKEREYSNEFGEWIKKSATVCVNVVEEQGGGDHGADISEMEDVAKAAQKFGRGVEGIFHIGDGYEDLITGLKACNDLDVDVLVIEGGPFNRSKDRLKDFAKSVAVSRILVKGGVVATNGAYEDECRVGLRSGLNVILSGFSGNHHGYMCGYNIKEARRNNFGLPRVLKIMKEEAEKINICIA     
+  - ligand:
+      id: B
+      ccd: SF4
+  - ligand:
+      id: C
+      ccd: SAM
+  - ligand:
+      id: E
+      ccd: ZN
+
+
+constraints:
+  # Protein Cysteines to SF4 Cluster
+  - bond:
+      atom1: [A, 151, SG]
+      atom2: [B, 1, FE4]
+  - bond:
+      atom1: [A, 155, SG]
+      atom2: [B, 1, FE2]
+  - bond:
+      atom1: [A, 165, SG]
+      atom2: [B, 1, FE3]
+      
+  # SAM to SF4 Cluster (Unique Iron Site)
+  - bond:
+      atom1: [C, 1, N]    # SAM alpha-amino Nitrogen
+      atom2: [B, 1, FE1]
+  - bond:
+      atom1: [C, 1, O]    # SAM alpha-carboxylate Oxygen
+      atom2: [B, 1, FE1]
+
+# Zinc (ZN) Coordination Site
+  - bond:
+      atom1: [A, 101, SG]   # Cys 101
+      atom2: [E, 1, ZN]
+  - bond:
+      atom1: [A, 135, ND1]  # His 135
+      atom2: [E, 1, ZN]
+  - bond:
+      atom1: [A, 134, OD1]  # Asp 134
+      atom2: [E, 1, ZN]
+  - bond:
+      atom1: [A, 319, NE2]  # His 319
+      atom2: [E, 1, ZN]
